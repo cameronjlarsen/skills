@@ -27,6 +27,7 @@ Compose the ADO PR body from commits + `git diff` so a reviewer knows intent, wh
 | Name concrete entry-point files | List every touched path |
 | Tie Test plan items to Risk | Generic "manually test the page" |
 | Note flag-off / legacy parity when relevant | Paste the WI description verbatim |
+| Use only the sections above | Add GitHub-style Why, Scope, Tradeoffs, or Verification sections |
 | Keep TL;DR faithful to the diff | Inflate scope or hide risky behavior |
 
 ## Optional

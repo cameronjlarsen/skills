@@ -174,7 +174,7 @@ CallMcpTool server=user-azure-devops toolName=repo_pull_request
   includeWorkItemRefs: true
 ```
 
-**CLI:** `az repos pr show --id {id} --organization https://absinc.visualstudio.com --project Net --repository {repo-name}`
+**CLI:** `az repos pr show --id {id} --organization https://absinc.visualstudio.com` (rejects `--project` and `--repository`)
 
 If work item refs empty, run WI-link recovery from Step 7.
 

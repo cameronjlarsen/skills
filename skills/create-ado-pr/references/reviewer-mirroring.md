@@ -57,7 +57,7 @@ curl -sS -u ":$AZURE_DEVOPS_EXT_PAT" -X PUT \
   "https://absinc.visualstudio.com/Net/_apis/git/repositories/$REPO_ID/pullRequests/$PR_ID/reviewers/$REVIEWER_ID?api-version=7.1"
 ```
 
-**MCP fallback:** `repo_update_pull_request_reviewers` (action `add`) adds everyone as optional. Warn: "Could not set required flag — `AZURE_DEVOPS_EXT_PAT` unavailable."
+**MCP fallback:** `repo_pull_request_write` action `update_reviewers` with `reviewerAction: "add"` and `reviewerIds` adds everyone as optional. Warn: "Could not set required flag — `AZURE_DEVOPS_EXT_PAT` unavailable."
 
 ## Edge cases
 
