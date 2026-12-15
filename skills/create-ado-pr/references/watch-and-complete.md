@@ -38,10 +38,13 @@ Poll PR state, policies, and threads. Watching never authorizes completing the P
 
 | State | Action |
 |-------|--------|
-| `active`, no conflicts, blocking policies satisfied, no unresolved threads you own | Merge-ready. Report and stop. |
+| `active`, no conflicts, blocking policies `approved` (except an unset merge strategy), no unresolved threads you own | Merge-ready. Report and stop. |
 | Blocking policy `queued` or `running` | Pending, not a failure. Keep watching. |
 | Waiting on human approval | Report as a wait. Do not work around it. |
-| Blocking policy or build `rejected` or `broken` | Stop and report the policy by name. Read the build log before any retry. |
+| `Require a merge strategy` `rejected` and `completionOptions.mergeStrategy` unset | Expected, not a failure. It clears when a completion sets an allowed strategy. |
+| `Comment requirements` `rejected` | Unresolved threads. Work through Threads below. |
+| `Build` `rejected` or `broken` | Failure. Stop and report it. Read the build log before any retry. |
+| Any other blocking policy `rejected` or `broken` | Report it by name as a blocker. |
 | `mergeStatus` is `conflicts` or `failure` | Report. Do not rebase or force-push unless the user asks. |
 | `abandoned` | Stop and report. |
 
@@ -95,7 +98,7 @@ Only when the user explicitly asks to merge, land, or complete. Use REST: MCP `u
 
 1. Record the head commit you verified as `{verified-sha}`.
 2. Turn autocomplete off and confirm.
-3. Re-get. Require `lastMergeSourceCommit.commitId` to equal `{verified-sha}`, the target to be the intended branch, and blocking policies to be satisfied.
+3. Re-get. Require `lastMergeSourceCommit.commitId` to equal `{verified-sha}`, the target to be the intended branch, and every blocking policy to be `approved`, except `Require a merge strategy` while no strategy is set.
 4. Send the PATCH. `AZURE_DEVOPS_EXT_PAT` is required; if it is missing, stop.
 5. Re-get and confirm `status` is `completed` before reporting success.
 
