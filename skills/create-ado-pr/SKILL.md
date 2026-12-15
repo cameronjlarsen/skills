@@ -1,6 +1,6 @@
 ---
 name: create-ado-pr
-description: "Trigger: ADO PR, create-ado-pr, WI branch PR, watch or complete an ADO PR. Open Azure DevOps PR (absinc/Net) with two approval gates; invocable without cameron-mode."
+description: "Trigger: ADO PR, create-ado-pr, WI branch PR, watch or complete an ADO PR. Open Azure DevOps PR (absinc/Net) with two approval gates."
 license: Apache-2.0
 metadata:
   author: cameron-larsen
@@ -9,7 +9,7 @@ metadata:
 
 ## Activation Contract
 
-Use when opening an ADO PR on a WI branch, shipping to Azure DevOps, or when the user asks for create-ado-pr / ADO PR creation. Also use to watch, answer threads on, retarget, or complete an existing ADO PR. Invocable without cameron-mode. Follow this skill for every MCP/CLI call — do not freestyle.
+Use when opening an ADO PR on a WI branch, shipping to Azure DevOps, or when the user asks for create-ado-pr / ADO PR creation. Also use to watch, answer threads on, retarget, or complete an existing ADO PR. Follow this skill for every MCP/CLI call — do not freestyle.
 
 ## Hard Rules
 
