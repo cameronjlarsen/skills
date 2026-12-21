@@ -18,8 +18,12 @@ Every `SKILL.md` MUST use this order unless a section is truly irrelevant:
 
 ## Frontmatter Rules
 
-- `description` MUST be one physical line, YAML-safe, and quoted.
-- Put trigger words first: `"Trigger: ... . {What the skill does}."`
+- `description` MUST be one physical line and YAML-safe. Quote it only when the line needs it.
+- Write the trigger in the description, using the tstack patterns:
+  - Task skills: `{What the skill does}. Use when the user asks to ...`
+  - Named-invocation skills: `Trigger this if the user says '...'`
+  - Always-on skills: `Use whenever ...`
+- Do not use a `Trigger:` keyword dump.
 - `description` SHOULD be <=160 chars and MUST be <=250 chars.
 - Include complete `name`, `description`, `license`, `metadata.author`, and `metadata.version`.
 - Do NOT add a `Keywords` section; discovery uses frontmatter.
@@ -63,7 +67,7 @@ Every `SKILL.md` MUST use this order unless a section is truly irrelevant:
 
 ## Quality Gates
 
-- Frontmatter is complete, quoted, single-line, and trigger-preserving.
+- Frontmatter is complete, single-line, and trigger-preserving.
 - Required sections exist in the expected order.
 - Hard rules are testable or observable.
 - Decision gates cover meaningful forks only.
