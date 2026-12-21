@@ -1,9 +1,6 @@
 ---
 name: pr-decision-card
-description: >-
-  Use when reviewing a PR, diff, or branch to build a risk-gated, mental-model
-  decision card (defaults to standalone HTML; optionally publishes to a Grok Bot
-  Page or host Artifact).
+description: Build a risk-gated decision card for a pull request. Use when the user asks to review a PR, diff, or branch.
 ---
 # PR Decision Card
 
