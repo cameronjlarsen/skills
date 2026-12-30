@@ -35,7 +35,7 @@ It is informed by the four principles of ISO 24495-1:2023: relevant, findable, u
 
 1. **Name the reader.** Settle who they are, what they already know, and what they must do or decide after reading.
 2. **Relevant: select content.** List the questions this reader needs answered to do that task. Keep what answers one.
-3. **Findable: order it.** In longer documents, follow the order in which the reader will ask those questions. Write headings that say what the section tells them: "Roll back a failed deploy", not "Additional considerations". Skip headings in short text.
+3. **Findable: order it.** In longer documents, follow the order in which the reader will ask those questions. Write headings that say what the section tells them: "Roll back a failed deploy", not "Additional considerations". Skip headings when the text answers only one question.
 4. **Understandable: check terms.** Keep jargon the reader uses at work. Explain other terms at first use, or replace them if the meaning stays exact.
 5. **Usable: run the reader test.** Take the reader's place and do the task from the text alone. Look for missing access, commands, values, owners, deadlines, success signs, and what to do on failure. Fix what the source supports and flag the rest.
 
@@ -47,9 +47,9 @@ It is informed by the four principles of ISO 24495-1:2023: relevant, findable, u
 
 ## Examples
 
-**Same fact, two readers.** Source: "Cache TTL drops from 24h to 5m, so origin QPS will rise."
+**Same fact, two readers.** Source: "Profile cache TTL drops from 24h to 5m, so origin QPS will rise."
 
 - Support agent: "Customers now see profile changes within 5 minutes instead of 24 hours."
-- On-call engineer: "Cache TTL is now 5 minutes, down from 24 hours. Expect more queries per second at the origin."
+- On-call engineer: "Profile cache TTL is now 5 minutes, down from 24 hours. Expect more queries per second at the origin."
 
 **A gap the reader test finds.** "Rotate the key before it expires" fails for a new engineer. Flag it: "Missing: where the expiry date is shown, and who can issue a new key."
